@@ -23,5 +23,7 @@ backend.hcl
 Thumbs.db
 ~$*.docx
 Complete-30-Section-CICD-IaC-DevOps-Manual.docx
+__pycache__/
+*.py[cod]
 
 
