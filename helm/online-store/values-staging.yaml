@@ -1,0 +1,10 @@
+replicaCount: 2
+ingress:
+  host: staging.YOUR_DOMAIN_NAME
+externalSecret:
+  remoteSecretKey: online-store/staging/database
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 5
+networkPolicy:
+  vpcCidr: 10.20.0.0/16

@@ -1,0 +1,12 @@
+replicaCount: 3
+ingress:
+  host: YOUR_DOMAIN_NAME
+externalSecret:
+  remoteSecretKey: online-store/production/database
+autoscaling:
+  minReplicas: 3
+  maxReplicas: 20
+podDisruptionBudget:
+  minAvailable: 2
+networkPolicy:
+  vpcCidr: 10.30.0.0/16

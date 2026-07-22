@@ -1,0 +1,11 @@
+node_modules
+coverage
+reports
+.git
+.github
+.env*
+*.log
+terraform
+ansible
+helm
+

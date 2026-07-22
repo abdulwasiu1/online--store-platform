@@ -1,0 +1,42 @@
+name: online-store-dev
+
+services:
+  api:
+    image: node:22-alpine
+    working_dir: /workspace
+    command: npm run dev
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://app_user:${POSTGRES_DEV_PASSWORD}@database:5432/online_store
+    volumes:
+      - type: bind
+        source: ../
+        target: /workspace
+      - type: volume
+        source: api_node_modules
+        target: /workspace/node_modules
+    depends_on:
+      database:
+        condition: service_healthy
+
+  database:
+    image: postgres:17.5-alpine
+    environment:
+      POSTGRES_DB: online_store
+      POSTGRES_USER: app_user
+      POSTGRES_PASSWORD: ${POSTGRES_DEV_PASSWORD:?Create POSTGRES_DEV_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app_user -d online_store"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  api_node_modules:
+  postgres_data:

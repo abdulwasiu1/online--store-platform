@@ -1,0 +1,26 @@
+{
+  "name": "online-store-api",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/server.js",
+    "lint": "eslint src test",
+    "test:unit": "jest --selectProjects unit --reporters=default --reporters=jest-junit",
+    "test:integration": "jest --selectProjects integration --runInBand --reporters=default --reporters=jest-junit",
+    "test:e2e": "playwright test",
+    "license:check": "license-checker-rseidelsohn --production --failOn \"GPL-3.0;AGPL-3.0\"",
+    "build": "npm run lint && npm run test:unit"
+  },
+  "dependencies": {
+    "express": "5.1.0",
+    "pg": "8.16.3"
+  },
+  "devDependencies": {
+    "eslint": "9.31.0",
+    "jest": "30.0.5",
+    "jest-junit": "16.0.0",
+    "@playwright/test": "1.54.1",
+    "license-checker-rseidelsohn": "5.0.1"
+  }
+}

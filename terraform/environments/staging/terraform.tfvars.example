@@ -1,0 +1,13 @@
+aws_region             = "YOUR_AWS_REGION"
+environment            = "staging"
+vpc_cidr               = "10.20.0.0/16"
+availability_zones      = ["YOUR_AWS_REGION-a", "YOUR_AWS_REGION-b", "YOUR_AWS_REGION-c"]
+public_subnet_cidrs     = ["10.20.0.0/24", "10.20.1.0/24", "10.20.2.0/24"]
+private_subnet_cidrs    = ["10.20.10.0/24", "10.20.11.0/24", "10.20.12.0/24"]
+node_instance_types     = ["m6i.large"]
+desired_nodes           = 2
+endpoint_public_access  = false
+jenkins_deploy_role_arn = "arn:aws:iam::YOUR_AWS_ACCOUNT_ID:role/jenkins-staging-deployer"
+database_instance_class = "db.m6g.large"
+multi_az                = true
+deletion_protection     = true

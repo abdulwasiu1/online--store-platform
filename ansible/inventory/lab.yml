@@ -1,0 +1,13 @@
+all:
+  children:
+    jenkins_agents:
+      hosts:
+        jenkins-agent-01:
+          ansible_host: YOUR_JENKINS_AGENT_PRIVATE_IP
+          ansible_user: ubuntu
+      vars:
+        ansible_ssh_private_key_file: "{{ lookup('env', 'JENKINS_AGENT_SSH_KEY_FILE') }}"
+        kubectl_version: v1.33.1
+        terraform_version: 1.12.2
+        helm_version: v3.18.3
+

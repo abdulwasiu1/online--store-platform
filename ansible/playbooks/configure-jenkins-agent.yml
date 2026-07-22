@@ -1,0 +1,8 @@
+---
+- name: Configure Linux Jenkins build agents
+  hosts: jenkins_agents
+  become: true
+  gather_facts: true
+  roles:
+    - jenkins_agent
+

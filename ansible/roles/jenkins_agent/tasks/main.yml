@@ -1,0 +1,90 @@
+---
+- name: Install base packages
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - curl
+      - docker.io
+      - git
+      - jq
+      - nodejs
+      - npm
+      - openjdk-21-jre-headless
+      - python3
+      - python3-pip
+      - unzip
+    state: present
+    update_cache: true
+
+- name: Enable and start Docker
+  ansible.builtin.service:
+    name: docker
+    state: started
+    enabled: true
+
+- name: Add Jenkins account
+  ansible.builtin.user:
+    name: jenkins
+    groups: docker
+    append: true
+    create_home: true
+    shell: /bin/bash
+
+- name: Download kubectl
+  ansible.builtin.get_url:
+    url: "https://dl.k8s.io/release/{{ kubectl_version }}/bin/linux/amd64/kubectl"
+    dest: /usr/local/bin/kubectl
+    mode: "0755"
+
+- name: Download Terraform archive
+  ansible.builtin.get_url:
+    url: "https://releases.hashicorp.com/terraform/{{ terraform_version }}/terraform_{{ terraform_version }}_linux_amd64.zip"
+    dest: "/tmp/terraform_{{ terraform_version }}.zip"
+    mode: "0644"
+
+- name: Install Terraform
+  ansible.builtin.unarchive:
+    src: "/tmp/terraform_{{ terraform_version }}.zip"
+    dest: /usr/local/bin
+    remote_src: true
+    creates: /usr/local/bin/terraform
+
+- name: Download Helm archive
+  ansible.builtin.get_url:
+    url: "https://get.helm.sh/helm-{{ helm_version }}-linux-amd64.tar.gz"
+    dest: "/tmp/helm-{{ helm_version }}.tar.gz"
+    mode: "0644"
+
+- name: Extract Helm
+  ansible.builtin.unarchive:
+    src: "/tmp/helm-{{ helm_version }}.tar.gz"
+    dest: /tmp
+    remote_src: true
+    creates: /tmp/linux-amd64/helm
+
+- name: Install Helm binary
+  ansible.builtin.copy:
+    src: /tmp/linux-amd64/helm
+    dest: /usr/local/bin/helm
+    remote_src: true
+    mode: "0755"
+
+- name: Create Jenkins workspace directory
+  ansible.builtin.file:
+    path: /opt/jenkins/workspace
+    state: directory
+    owner: jenkins
+    group: jenkins
+    mode: "0750"
+
+- name: Verify tool versions
+  ansible.builtin.command: "{{ item }}"
+  loop:
+    - java -version
+    - node --version
+    - docker --version
+    - kubectl version --client
+    - terraform version
+    - helm version --short
+  changed_when: false
+

@@ -1,0 +1,48 @@
+replicaCount: 2
+
+image:
+  repository: YOUR_AWS_ACCOUNT_ID.dkr.ecr.YOUR_AWS_REGION.amazonaws.com/YOUR_ECR_REPOSITORY
+  tag: "1.0.0"
+  digest: ""
+  pullPolicy: IfNotPresent
+
+serviceAccount:
+  create: true
+  name: online-store
+  annotations: {}
+
+service:
+  port: 80
+  targetPort: 3000
+
+ingress:
+  enabled: true
+  className: alb
+  host: YOUR_DOMAIN_NAME
+  certificateArn: YOUR_ACM_CERTIFICATE_ARN
+
+config:
+  nodeEnv: production
+  port: "3000"
+  logLevel: info
+
+externalSecret:
+  enabled: true
+  secretStoreName: aws-secrets-manager
+  remoteSecretKey: online-store/production/database
+
+resources:
+  requests: { cpu: 200m, memory: 256Mi }
+  limits: { cpu: 1000m, memory: 512Mi }
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 65
+
+podDisruptionBudget:
+  minAvailable: 1
+
+networkPolicy:
+  vpcCidr: 10.0.0.0/8

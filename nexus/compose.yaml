@@ -1,0 +1,20 @@
+name: devops-tooling-nexus
+
+services:
+  nexus:
+    image: sonatype/nexus3:3.79.1
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:8081"
+      - "127.0.0.1:8082:8082"
+    volumes:
+      - nexus_data:/nexus-data
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://127.0.0.1:8081/service/rest/v1/status || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 30
+      start_period: 180s
+
+volumes:
+  nexus_data:

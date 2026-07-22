@@ -1,0 +1,15 @@
+name: online-store-test
+services:
+  database:
+    image: postgres:17.5-alpine
+    environment:
+      POSTGRES_DB: online_store_test
+      POSTGRES_USER: test_user
+      POSTGRES_PASSWORD: ${POSTGRES_TEST_PASSWORD:?Set POSTGRES_TEST_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U test_user -d online_store_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    tmpfs:
+      - /var/lib/postgresql/data

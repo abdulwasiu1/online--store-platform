@@ -21,5 +21,7 @@ backend.hcl
 .idea/
 .DS_Store
 Thumbs.db
+~$*.docx
+Complete-30-Section-CICD-IaC-DevOps-Manual.docx
 
 

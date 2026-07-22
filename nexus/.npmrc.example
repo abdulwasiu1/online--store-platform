@@ -1,0 +1,3 @@
+registry=https://YOUR_NEXUS_URL/repository/npm-group/
+always-auth=true
+//YOUR_NEXUS_URL/repository/npm-hosted/:_authToken=${NEXUS_NPM_TOKEN}

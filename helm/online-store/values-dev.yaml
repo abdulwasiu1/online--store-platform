@@ -1,0 +1,13 @@
+replicaCount: 1
+ingress:
+  host: dev.YOUR_DOMAIN_NAME
+externalSecret:
+  remoteSecretKey: online-store/dev/database
+autoscaling:
+  minReplicas: 1
+  maxReplicas: 3
+resources:
+  requests: { cpu: 100m, memory: 128Mi }
+  limits: { cpu: 500m, memory: 256Mi }
+networkPolicy:
+  vpcCidr: 10.10.0.0/16

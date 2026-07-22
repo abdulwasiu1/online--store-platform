@@ -1,0 +1,16 @@
+workflow-aggregator
+pipeline-model-definition
+git
+github-branch-source
+credentials-binding
+ssh-slaves
+nodejs
+junit
+htmlpublisher
+docker-workflow
+timestamper
+ansicolor
+ws-cleanup
+pipeline-utility-steps
+configuration-as-code
+role-strategy

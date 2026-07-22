@@ -1,0 +1,7 @@
+@Library('company-ci@v1.2.0') _
+
+nodeCi(
+    agentLabel: 'linux-docker',
+    nodeTool: 'nodejs-22-lts',
+    timeoutMinutes: 60
+)

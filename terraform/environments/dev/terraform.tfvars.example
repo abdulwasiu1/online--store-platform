@@ -1,0 +1,13 @@
+aws_region             = "YOUR_AWS_REGION"
+environment            = "dev"
+vpc_cidr               = "10.10.0.0/16"
+availability_zones      = ["YOUR_AWS_REGION-a", "YOUR_AWS_REGION-b", "YOUR_AWS_REGION-c"]
+public_subnet_cidrs     = ["10.10.0.0/24", "10.10.1.0/24", "10.10.2.0/24"]
+private_subnet_cidrs    = ["10.10.10.0/24", "10.10.11.0/24", "10.10.12.0/24"]
+node_instance_types     = ["t3.large"]
+desired_nodes           = 2
+endpoint_public_access  = true
+jenkins_deploy_role_arn = "arn:aws:iam::YOUR_AWS_ACCOUNT_ID:role/jenkins-dev-deployer"
+database_instance_class = "db.t4g.small"
+multi_az                = false
+deletion_protection     = false
