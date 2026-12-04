@@ -9,20 +9,16 @@
   },
   "content_scripts": [
     {
-      "matches": [
-        "https://ksacors.geoportal.sa/Map/*",
-        "https://ksacors.geoportal.sa/map/*"
-      ],
+      "matches": ["https://*/*", "http://*/*"],
+      "include_globs": ["*/Map/SensorMap.aspx*", "*/map/sensormap.aspx*"],
       "js": ["bridge.js"],
       "run_at": "document_idle",
       "world": "MAIN",
       "all_frames": false
     },
     {
-      "matches": [
-        "https://ksacors.geoportal.sa/Map/*",
-        "https://ksacors.geoportal.sa/map/*"
-      ],
+      "matches": ["https://*/*", "http://*/*"],
+      "include_globs": ["*/Map/SensorMap.aspx*", "*/map/sensormap.aspx*"],
       "js": [
         "core.js",
         "excel.js",

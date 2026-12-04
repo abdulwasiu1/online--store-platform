@@ -3,8 +3,9 @@
 (() => {
   'use strict';
 
-  if (location.origin !== 'https://ksacors.geoportal.sa' ||
-      location.pathname.toLowerCase() !== '/map/sensormap.aspx' ||
+  // any site, as long as the page path ends with /Map/SensorMap.aspx
+  if (!/^https?:$/.test(location.protocol) ||
+      !location.pathname.toLowerCase().endsWith('/map/sensormap.aspx') ||
       window.top !== window) {
     return;
   }

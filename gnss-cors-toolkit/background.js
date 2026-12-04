@@ -1,9 +1,9 @@
 // Toolbar button: re-inject the GIS panel if Chrome didn't do it on page load.
-// Uses activeTab only, and only on the SensorMap page. Nothing from the page
+// Uses activeTab only, and only on a .../Map/SensorMap.aspx page. Nothing from the page
 // (cookies, headers, data) is read into the service worker.
 'use strict';
 
-const SENSORMAP_ORIGIN = 'https://ksacors.geoportal.sa';
+// works on any host as long as the page path ends with this
 const SENSORMAP_PATH = '/map/sensormap.aspx';
 
 const UI_SCRIPTS = [
@@ -28,7 +28,7 @@ chrome.action.onClicked.addListener(async (tab) => {
 
   try {
     const url = new URL(tab.url || '');
-    if (url.origin !== SENSORMAP_ORIGIN || url.pathname.toLowerCase() !== SENSORMAP_PATH) {
+    if (!['https:', 'http:'].includes(url.protocol) || !url.pathname.toLowerCase().endsWith(SENSORMAP_PATH)) {
       await setBadge(tabId, 'MAP', 'Open the GNSS CORS SensorMap page first');
       return;
     }

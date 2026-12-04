@@ -1,7 +1,9 @@
 # GNSS CORS Map Toolkit
 
 Chrome extension (Manifest V3) that adds a GIS toolbar and legend on top of the
-SensorMap CORS station page.
+SensorMap CORS station page. It runs on any site whose page path ends with
+`/Map/SensorMap.aspx` (the casing `/Map/SensorMap.aspx` or `/map/sensormap.aspx`
+loads automatically; for other casings click the extension icon).
 
 What it does:
 
@@ -38,7 +40,7 @@ verified. Independent tool, not endorsed by GEOSA.
 
 1. Open `chrome://extensions` and turn on Developer mode.
 2. Click **Load unpacked** and pick this folder.
-3. Open the SensorMap page. The toolbar shows on the right and the legend bottom-left.
+3. Open a SensorMap page (any URL ending in `/Map/SensorMap.aspx`). The toolbar shows on the right and the legend bottom-left.
    If it doesn't show, click the extension icon to inject it again.
 
 Needs Chrome 116 or newer (for `DecompressionStream` in ZIP/XLSX import).
