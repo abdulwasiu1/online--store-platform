@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "GNSS CORS Map Toolkit",
+  "version": "0.4.2",
+  "minimum_chrome_version": "116",
+  "description": "SensorMap GIS toolkit with dynamic legend, import, spatial selection, clustering, drawing manager and GIS exports.",
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://ksacors.geoportal.sa/Map/*",
+        "https://ksacors.geoportal.sa/map/*"
+      ],
+      "js": ["bridge.js"],
+      "run_at": "document_idle",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://ksacors.geoportal.sa/Map/*",
+        "https://ksacors.geoportal.sa/map/*"
+      ],
+      "js": [
+        "core.js",
+        "excel.js",
+        "large-import.js",
+        "gis-export.js",
+        "gis-import.js",
+        "spatial.js",
+        "legend.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "world": "ISOLATED",
+      "all_frames": false
+    }
+  ],
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_title": "GNSS CORS Toolkit - show or restore GIS tools"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  }
+}
